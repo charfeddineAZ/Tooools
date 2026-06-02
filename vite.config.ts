@@ -6,10 +6,23 @@ import vueJsx from '@vitejs/plugin-vue-jsx';
 import markdown from 'vite-plugin-md';
 import svgLoader from 'vite-svg-loader';
 import { VitePWA } from 'vite-plugin-pwa';
+import AutoImport from 'unplugin-auto-import/vite';
+import Components from 'unplugin-vue-components/vite';
+import { NaiveUiResolver } from 'unplugin-vue-components/resolvers';
+import Unocss from 'unocss/vite';
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
+    AutoImport({
+      imports: ['vue', 'vue-router', '@vueuse/core'],
+      vueTemplate: true,
+      dts: true,
+      eslintrc: {
+        enabled: true,
+      },
+    }),
+
     vue({
       include: [/\.vue$/, /\.md$/],
     }),
@@ -53,7 +66,26 @@ export default defineConfig({
         ],
       },
     }),
+    Components({
+      resolvers: [NaiveUiResolver()],
+    }),
+    Unocss(),
   ],
+
+  ssgOptions: {
+    script: 'async',
+    format: 'cjs',
+    formatting: 'prettify',
+  },
+
+  ssr: {
+    noExternal: ['lodash', 'date-fns'],
+    //   noExternal: Object.keys(pkg.dependencies || {}),
+  },
+  optimizeDeps: {
+    include: ['naive-ui'],
+  },
+
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

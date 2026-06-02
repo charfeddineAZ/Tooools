@@ -10,12 +10,24 @@ You have an idea of a tool? Submit a [feature request](https://github.com/Corent
 
 ## Self host
 
-Self host your own version of it-tools in your homelab with docker:
+Self host solutions for your homelab
+
+**From docker hub:**
 
 ```sh
-docker run -d -p 8080:80 --name it-tools -it corentinth/it-tools
-
+docker run -d --name it-tools --restart unless-stopped -p 8080:80 corentinth/it-tools:latest
 ```
+
+**From github packages:**
+
+```sh
+docker run -d --name it-tools --restart unless-stopped -p 8080:80 ghcr.io/corentinth/it-tools:latest
+```
+
+**Other solutions:**
+
+- [Tipi](https://www.runtipi.io/docs/apps-available)
+- [Unraid](https://unraid.net/community/apps?q=it-tools)
 
 ## Contribute
 
@@ -69,7 +81,7 @@ pnpm lint
 To create a new tool, there is a script that generate the boilerplate of the new tool, simply run:
 
 ```sh
-node scripts/create-tool.mjs my-tool-name
+pnpm run script:create-new-tool my-tool-name
 ```
 
 It will create a directory in `src/tools` with the correct files, and a the import in `src/tools/index.ts`. You will just need to add the inported tool in the proper category and develop the tool.
